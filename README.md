@@ -79,6 +79,32 @@ Alternativ über Blender (Headless) mit Modul-Aufruf:
 blender --background --python -m pcg_trees -- --stl --json generated_tree.json
 ```
 
+### 3) Rinden-Textur (junger Apfelbaum) + OBJ-Export mit Textur
+
+Für eine „Rinde“-Optik gibt es eine separate prozedurale Textur:
+
+```bash
+python3 generate_bark_texture.py --out out/bark.png --size 1024 --seed 21
+```
+
+OBJ-Export **mit UVs + MTL + Textur** passiert in Blender. Dafür gibt es ein Helper-Skript, das:
+1) die Rinde als PNG erzeugt
+2) den Baum in Blender erzeugt
+3) Modifiers anwendet, UVs per Smart-Project erstellt
+4) Material mit der PNG zuweist
+5) als OBJ+MTL exportiert
+
+Per Blender MCP (in einer laufenden Blender-Session):
+
+- Script: `examples/mcp_export_obj_with_bark.py`
+- Output: `out/apple_tree_bark.obj`, `out/apple_tree_bark.mtl`, `out/apple_tree_bark.png`
+
+Oder headless:
+
+```bash
+blender --background --python examples/mcp_export_obj_with_bark.py
+```
+
 ## Parameter
 
 Das Script akzeptiert folgende Argumente:
